@@ -1,37 +1,58 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { addUser } from "../utils/userSlice";
+import { useSelector, useDispatch } from "react-redux";
 
 const Login = () => {
   const navigate = useNavigate();
-  // const [loginData, setLoginData] = useState({
-  //   email: "",
-  //   password: "",
-  // });
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const dispatch = useDispatch();
+  const [username, setUsername] = useState("emilys");
+  const [password, setPassword] = useState("emilyspass");
   const [errorMsg, setErrorMsg] = useState([]);
+
+  const loginUser = async () => {
+    try {
+      const res = await fetch("https://dummyjson.com/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: username,
+          password: password,
+          expiresInMins: 1, // optional, defaults to 60
+        }),
+      });
+      const data = await res.json();
+
+      if (data?.accessToken?.length > 0) {
+        setUsername("");
+        setPassword("");
+        setErrorMsg([]);
+        dispatch(addUser(data));
+        localStorage.setItem("jwt-secret", data.accessToken);
+        navigate("/products");
+
+        return;
+      }
+
+      if (data?.message) setErrorMsg([data.message]);
+    } catch (e) {
+      console.error(e.message); //just for checking the error on client side
+    }
+  };
 
   const validationCheck = () => {
     //basic validation checks here
     let errors = [];
-    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!regex.test(email)) errors.push("enter valid email");
-
-    if (password.length <= 5) errors.push("enter strong pwd");
-    console.log(errors);
+    if (username.length === 0) errors.push("please enter username");
+    if (password.length === 0) errors.push("please enter a pwd");
     return errors;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     let errors = validationCheck();
-
-    if (errors.length == 0) {
-      setErrorMsg([]);
-      navigate("/products");
-    }
-
     setErrorMsg(errors);
+    if (errors.length == 0) loginUser();
   };
 
   return (
@@ -41,13 +62,13 @@ const Login = () => {
           <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 text-xl">
             <legend className="fieldset-legend">Login</legend>
 
-            <label className="label">Email</label>
+            <label className="label">Name</label>
             <input
-              type="email"
+              type="text"
               className="input"
-              placeholder="Email"
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
+              placeholder="name"
+              onChange={(e) => setUsername(e.target.value)}
+              value={username}
             />
 
             <label className="label">Password</label>
@@ -63,8 +84,10 @@ const Login = () => {
               <div className="text-sm mt-4 border border-error p-3">
                 <div className="text-center ">Please fix the following</div>
                 <div className="mt-2">
-                  {errorMsg.map((err) => (
-                    <div className="text-error">{err}</div>
+                  {errorMsg.map((err, k) => (
+                    <div className="text-error" key={k}>
+                      {err}
+                    </div>
                   ))}
                 </div>
               </div>

@@ -8,6 +8,9 @@ export const productSlice = createSlice({
       console.log('remove product')
       state = action.payload
     },
+    removeAllProducts: (state, action) => {
+      return null
+    },
     updateProduct: (state, action) => {
       state = action.payload
     },
@@ -20,6 +23,6 @@ export const productSlice = createSlice({
   },
 })
 
-export const { addProduct,removeProduct,updateProduct, addAllProducts } = productSlice.actions
+export const { addProduct,removeProduct,removeAllProducts,updateProduct, addAllProducts } = productSlice.actions
 
 export default productSlice.reducer
