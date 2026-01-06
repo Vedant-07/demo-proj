@@ -23,7 +23,7 @@ const ProtectedRoute = () => {
 
       dispatch(addAllProducts(data.products));
     } catch (error) {
-      console.log(`problem in fetching errors`);
+      console.log(`problem in fetching prods`);
     }
   };
 
@@ -44,6 +44,7 @@ const ProtectedRoute = () => {
         alert("Session expired,log in again");
         dispatch(removeUser());
         dispatch(removeAllProducts());
+        localStorage.removeItem("jwt-secret");
         navigate("/login");
         return;
       }
@@ -57,7 +58,7 @@ const ProtectedRoute = () => {
 
   useEffect(() => {
     if (!user || user?.length === 0) fetchCurrentUser();
-    if (!products && user) fetchAllProducts();
+    if (!products || products.length ===0) fetchAllProducts();
   }, []);
 
   return (

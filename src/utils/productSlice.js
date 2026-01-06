@@ -1,28 +1,36 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice } from "@reduxjs/toolkit";
 
 export const productSlice = createSlice({
-  name: 'products',
+  name: "products",
   initialState: null,
   reducers: {
     removeProduct: (state, action) => {
-      console.log('remove product')
-      state = action.payload
+      return state.filter((p) => p.id !== action.payload);
     },
     removeAllProducts: (state, action) => {
-      return null
+      return null;
     },
     updateProduct: (state, action) => {
-      state = action.payload
+      const index = state.findIndex((p) => p.id === action.payload.id);
+      if (index !== -1) {
+        state[index] = { ...state[index], ...action.payload };
+      }
     },
     addAllProducts: (state, action) => {
-      return action.payload
+      return action.payload;
     },
     addProduct: (state, action) => {
-      state = action.payload
+      state.push(action.payload);
     },
   },
-})
+});
 
-export const { addProduct,removeProduct,removeAllProducts,updateProduct, addAllProducts } = productSlice.actions
+export const {
+  addProduct,
+  removeProduct,
+  removeAllProducts,
+  updateProduct,
+  addAllProducts,
+} = productSlice.actions;
 
-export default productSlice.reducer
+export default productSlice.reducer;

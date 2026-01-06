@@ -6,6 +6,7 @@ import { useSelector, useDispatch } from "react-redux";
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  //for dev. phase correct names are hardcoded here, in prod env we would remove this
   const [username, setUsername] = useState("emilys");
   const [password, setPassword] = useState("emilyspass");
   const [errorMsg, setErrorMsg] = useState([]);
@@ -18,7 +19,7 @@ const Login = () => {
         body: JSON.stringify({
           username: username,
           password: password,
-          expiresInMins: 1, // optional, defaults to 60
+          expiresInMins: 10, // optional, defaults to 60
         }),
       });
       const data = await res.json();

@@ -3,9 +3,9 @@ import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Item } from "../components/Item";
 
-const ProductPage = () => {
+const RecordPage = () => {
   const products = useSelector((state) => state.products);
-
+  
   //error boundary left to ad here
   return (
     <>
@@ -25,4 +25,4 @@ const ProductPage = () => {
   );
 };
 
-export default ProductPage;
+export default RecordPage;
